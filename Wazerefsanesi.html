@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAZER CYBER SECURITY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+        
+        :root {
+            --primary-color: #00ff00;
+            --secondary-color: #00cc00;
+            --background-color: #000000;
+            --card-bg: #001100;
+            --text-color: #00ff00;
+            --glow-color: rgba(0, 255, 0, 0.7);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-family: 'Share Tech Mono', monospace;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 80, 0, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 80, 0, 0.1) 0%, transparent 20%),
+                linear-gradient(to bottom, #000000, #001100);
+            min-height: 100vh;
+        }
+        
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 2px solid var(--primary-color);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--glow-color), 0 0 20px var(--glow-color);
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .login-section {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .login-box {
+            background-color: var(--card-bg);
+            border: 1px solid var(--primary-color);
+            border-radius: 5px;
+            padding: 25px;
+            width: 300px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .login-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0, 255, 0, 0.5);
+        }
+        
+        .login-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            background-color: rgba(0, 20, 0, 0.7);
+            border: 1px solid var(--secondary-color);
+            border-radius: 3px;
+            color: var(--text-color);
+            font-family: 'Share Tech Mono', monospace;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: #000;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-family: 'Share Tech Mono', monospace;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .tools-section {
+            margin-top: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--primary-color);
+            text-shadow: 0 0 5px var(--glow-color);
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .tool-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--secondary-color);
+            border-radius: 5px;
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+        }
+        
+        .tool-card.free::before {
+            content: "FREE";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--primary-color);
+            color: #000;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        .tool-card.premium::before {
+            content: "PREMIUM";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #ffcc00;
+            color: #000;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        .tool-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .tool-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .tool-desc {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .tool-btn {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .tool-btn:hover {
+            background-color: rgba(0, 255, 0, 0.1);
+        }
+        
+        .terminal {
+            background-color: #001a00;
+            border: 1px solid var(--primary-color);
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 40px;
+            font-family: 'Share Tech Mono', monospace;
+            height: 300px;
+            overflow-y: auto;
+        }
+        
+        .terminal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+        
+        .terminal-title {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .terminal-content {
+            line-height: 1.5;
+        }
+        
+        .terminal-line {
+            margin-bottom: 5px;
+        }
+        
+        .prompt {
+            color: var(--primary-color);
+        }
+        
+        .blink {
+            animation: blink 1s infinite;
+        }
+        
+        .premium-info {
+            background-color: #002200;
+            border: 1px solid #ffcc00;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .premium-info h3 {
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            border-top: 1px solid var(--secondary-color);
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px var(--glow-color), 0 0 20px var(--glow-color);
+            }
+            to {
+                text-shadow: 0 0 15px var(--glow-color), 0 0 30px var(--glow-color), 0 0 40px var(--glow-color);
+            }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        /* Matrix rain effect */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .login-section {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .tools-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-rain" id="matrixRain"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="logo">WAZER CYBER SECURITY</h1>
+            <p class="subtitle">Advanced OSINT & Security Research Platform</p>
+        </header>
+        
+        <div class="login-section">
+            <div class="login-box">
+                <h2 class="login-title">Free Giriş</h2>
+                <div class="form-group">
+                    <label for="free-username">Kullanıcı Adı</label>
+                    <input type="text" id="free-username" placeholder="Kullanıcı adınızı girin">
+                </div>
+                <button id="free-login">Giriş Yap</button>
+                <p style="margin-top: 15px; font-size: 0.8rem; text-align: center;">
+                    Free hesap ile 20 OSINT aracına erişim
+                </p>
+            </div>
+            
+            <div class="login-box">
+                <h2 class="login-title">Premium Giriş</h2>
+                <div class="form-group">
+                    <label for="premium-username">Kullanıcı Adı</label>
+                    <input type="text" id="premium-username" placeholder="Kullanıcı adınızı girin">
+                </div>
+                <div class="form-group">
+                    <label for="premium-password">Şifre</label>
+                    <input type="password" id="premium-password" placeholder="Şifrenizi girin">
+                </div>
+                <button id="premium-login">Giriş Yap</button>
+                <p style="margin-top: 15px; font-size: 0.8rem; text-align: center;">
+                    Premium hesap ile 100+ OSINT aracına erişim
+                </p>
+            </div>
+        </div>
+        
+        <div class="tools-section" id="toolsSection" style="display: none;">
+            <h2 class="section-title" id="sectionTitle">OSINT Araçları</h2>
+            
+            <div class="tools-grid" id="toolsGrid">
+                <!-- Tools will be dynamically added here -->
+            </div>
+            
+            <div class="terminal">
+                <div class="terminal-header">
+                    <div class="terminal-title">WAZER TERMINAL v2.1.4</div>
+                    <div>OSINT SCANNER</div>
+                </div>
+                <div class="terminal-content" id="terminalContent">
+                    <div class="terminal-line"><span class="prompt">root@wazer:~$</span> Sistem başlatılıyor...</div>
+                    <div class="terminal-line"><span class="prompt">root@wazer:~$</span> OSINT modülleri yükleniyor...</div>
+                    <div class="terminal-line"><span class="prompt">root@wazer:~$</span> Hazır. Komut bekleniyor <span class="blink">_</span></div>
+                </div>
+            </div>
+            
+            <div class="premium-info" id="premiumInfo" style="display: none;">
+                <h3>PREMIUM ERİŞİM GEREKİYOR</h3>
+                <p>Bu araçları kullanmak için premium üyeliğe ihtiyacınız var.</p>
+                <p>Premium üyelik için: 8406678277:AAHavHn18Fr5GfahY2JdOPWi1AFuTYHgwME</p>
+                <button style="width: auto; margin-top: 10px;">Premium Satın Al</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>WAZER CYBER SECURITY &copy; 2023 - Tüm hakları saklıdır. Sadece eğitim amaçlıdır.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Matrix rain effect
+        const matrixRain = document.getElementById('matrixRain');
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        matrixRain.appendChild(canvas);
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const chars = "01010101010101010101abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        const charArray = chars.split("");
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+        
+        for (let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+        
+        function drawMatrix() {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.04)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = "#0F0";
+            ctx.font = fontSize + "px monospace";
+            
+            for (let i = 0; i < drops.length; i++) {
+                const text = charArray[Math.floor(Math.random() * charArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                
+                drops[i]++;
+            }
+        }
+        
+        setInterval(drawMatrix, 35);
+        
+        // OSINT Tools Data
+        const osintTools = [
+            { id: 1, name: "IP Geolocation", icon: "fa-globe", desc: "IP adresinin coğrafi konumunu bul", category: "network", free: true },
+            { id: 2, name: "Whois Lookup", icon: "fa-search", desc: "Domain whois bilgilerini sorgula", category: "domain", free: true },
+            { id: 3, name: "DNS Enumeration", icon: "fa-server", desc: "DNS kayıtlarını listele", category: "network", free: true },
+            { id: 4, name: "Port Scanner", icon: "fa-plug", desc: "Açık portları tara", category: "network", free: true },
+            { id: 5, name: "Email Verifier", icon: "fa-envelope", desc: "Email adreslerini doğrula", category: "email", free: true },
+            { id: 6, name: "Social Media Finder", icon: "fa-users", desc: "Kullanıcı adından sosyal medya hesaplarını bul", category: "social", free: true },
+            { id: 7, name: "Phone Lookup", icon: "fa-phone", desc: "Telefon numarası bilgilerini ara", category: "people", free: true },
+            { id: 8, name: "Image Metadata", icon: "fa-image", desc: "Görsel meta verilerini çıkar", category: "media", free: true },
+            { id: 9, name: "Username Checker", icon: "fa-user", desc: "Kullanıcı adı kullanılabilirliğini kontrol et", category: "social", free: true },
+            { id: 10, name: "Website Info", icon: "fa-info-circle", desc: "Web sitesi bilgilerini getir", category: "domain", free: true },
+            { id: 11, name: "SSL Checker", icon: "fa-lock", desc: "SSL sertifika bilgilerini kontrol et", category: "security", free: true },
+            { id: 12, name: "HTTP Headers", icon: "fa-code", desc: "HTTP başlıklarını analiz et", category: "web", free: true },
+            { id: 13, name: "Subdomain Finder", icon: "fa-sitemap", desc: "Alt domainleri keşfet", category: "domain", free: true },
+            { id: 14, name: "Breach Check", icon: "fa-shield-alt", desc: "Veri ihlallerini kontrol et", category: "security", free: true },
+            { id: 15, name: "Hash Identifier", icon: "fa-fingerprint", desc: "Hash türünü tanımla", category: "crypto", free: true },
+            { id: 16, name: "Password Generator", icon: "fa-key", desc: "Güçlü şifreler oluştur", category: "security", free: true },
+            { id: 17, name: "URL Expander", icon: "fa-external-link-alt", desc: "Kısaltılmış URL'leri genişlet", category: "web", free: true },
+            { id: 18, name: "MAC Address Lookup", icon: "fa-network-wired", desc: "MAC adresi üreticisini bul", category: "network", free: true },
+            { id: 19, name: "Robots.txt Checker", icon: "fa-robot", desc: "Robots.txt dosyasını kontrol et", category: "web", free: true },
+            { id: 20, name: "Website Screenshot", icon: "fa-camera", desc: "Web sitesi ekran görüntüsü al", category: "web", free: true },
+            // Premium tools
+            { id: 21, name: "Advanced Recon", icon: "fa-binoculars", desc: "Gelişmiş keşif ve bilgi toplama", category: "recon", free: false },
+            { id: 22, name: "Dark Web Scanner", icon: "fa-mask", desc: "Dark web'de bilgi ara", category: "darkweb", free: false },
+            { id: 23, name: "Social Graph Analysis", icon: "fa-project-diagram", desc: "Sosyal bağlantıları analiz et", category: "social", free: false },
+            { id: 24, name: "Facial Recognition", icon: "fa-user-secret", desc: "Yüz tanıma ve eşleştirme", category: "media", free: false },
+            { id: 25, name: "Advanced Geolocation", icon: "fa-map-marked-alt", desc: "Gelişmiş konum takip sistemi", category: "geo", free: false },
+            { id: 26, name: "Network Mapping", icon: "fa-sitemap", desc: "Ağ haritalama ve topoloji", category: "network", free: false },
+            { id: 27, name: "Vulnerability Scanner", icon: "fa-bug", desc: "Güvenlik açığı tarayıcı", category: "security", free: false },
+            { id: 28, name: "Password Cracker", icon: "fa-unlock-alt", desc: "Şifre kırma aracı", category: "crypto", free: false },
+            { id: 29, name: "Encryption Toolkit", icon: "fa-lock", desc: "Şifreleme/çözme araçları", category: "crypto", free: false },
+            { id: 30, name: "Steganography Analysis", icon: "fa-file-image", desc: "Gizli veri analizi", category: "media", free: false },
+            { id: 31, name: "Blockchain Analysis", icon: "fa-link", desc: "Blockchain işlem analizi", category: "crypto", free: false },
+            { id: 32, name: "Digital Footprint", icon: "fa-shoe-prints", desc: "Dijital ayak izi analizi", category: "recon", free: false },
+            { id: 33, name: "Threat Intelligence", icon: "fa-radar", desc: "Tehdit istihbarat platformu", category: "security", free: false },
+            { id: 34, name: "Malware Analysis", icon: "fa-virus", desc: "Zararlı yazılım analizi", category: "security", free: false },
+            { id: 35, name: "IoT Device Scanner", icon: "fa-wifi", desc: "IoT cihaz tarayıcı", category: "network", free: false },
+            { id: 36, name: "Wireless Network Scanner", icon: "fa-wifi", desc: "Kablosuz ağ tarayıcı", category: "network", free: false },
+            { id: 37, name: "Social Engineering Toolkit", icon: "fa-user-ninja", desc: "Sosyal mühendislik araçları", category: "social", free: false },
+            { id: 38, name: "OSINT Framework", icon: "fa-layer-group", desc: "OSINT çerçevesi ve kaynakları", category: "recon", free: false },
+            { id: 39, name: "Data Breach Analyzer", icon: "fa-database", desc: "Veri ihlali analiz aracı", category: "security", free: false },
+            { id: 40, name: "Cryptocurrency Tracker", icon: "fa-coins", desc: "Kripto para takip sistemi", category: "crypto", free: false },
+            { id: 41, name: "Deep Web Crawler", icon: "fa-spider", desc: "Deep web tarayıcı", category: "darkweb", free: false },
+            { id: 42, name: "Email Header Analyzer", icon: "fa-envelope-open-text", desc: "E-posta başlık analizi", category: "email", free: false },
+            { id: 43, name: "Website Archive", icon: "fa-archive", desc: "Web sitesi arşiv tarayıcı", category: "web", free: false },
+            { id: 44, name: "Social Media Scraper", icon: "fa-hashtag", desc: "Sosyal medya veri kazıma", category: "social", free: false },
+            { id: 45, name: "Phone Number Intelligence", icon: "fa-phone-alt", desc: "Telefon numarası istihbaratı", category: "people", free: false },
+            { id: 46, name: "Vehicle Information", icon: "fa-car", desc: "Araç bilgisi sorgulama", category: "people", free: false },
+            { id: 47, name: "Property Records", icon: "fa-home", desc: "Mülk kayıtları araştırma", category: "people", free: false },
+            { id: 48, name: "Business Intelligence", icon: "fa-briefcase", desc: "İş istihbaratı araçları", category: "business", free: false },
+            { id: 49, name: "Flight Tracker", icon: "fa-plane", desc: "Uçuş takip sistemi", category: "transport", free: false },
+            { id: 50, name: "Marine Traffic", icon: "fa-ship", desc: "Deniz trafiği izleyici", category: "transport", free: false },
+            { id: 51, name: "Satellite Imagery", icon: "fa-satellite", desc: "Uydu görüntüleme sistemi", category: "geo", free: false },
+            { id: 52, name: "Weather Data Analysis", icon: "fa-cloud-sun", desc: "Hava durumu veri analizi", category: "geo", free: false },
+            { id: 53, name: "CCTV Locator", icon: "fa-video", desc: "Güvenlik kamerası konumları", category: "geo", free: false },
+            { id: 54, name: "License Plate Reader", icon: "fa-id-card", desc: "Plaka tanıma sistemi", category: "transport", free: false },
+            { id: 55, name: "Fingerprint Analysis", icon: "fa-fingerprint", desc: "Parmak izi analiz aracı", category: "biometric", free: false },
+            { id: 56, name: "Voice Recognition", icon: "fa-microphone", desc: "Ses tanıma sistemi", category: "biometric", free: false },
+            { id: 57, name: "Iris Scanner", icon: "fa-eye", desc: "İris tarama teknolojisi", category: "biometric", free: false },
+            { id: 58, name: "DNA Analysis", icon: "fa-dna", desc: "DNA veri analizi", category: "biometric", free: false },
+            { id: 59, name: "Gait Recognition", icon: "fa-walking", desc: "Yürüyüş tanıma sistemi", category: "biometric", free: false },
+            { id: 60, name: "Behavioral Analysis", icon: "fa-brain", desc: "Davranış analizi aracı", category: "psych", free: false },
+            { id: 61, name: "Psychological Profiling", icon: "fa-user-md", desc: "Psikolojik profil çıkarma", category: "psych", free: false },
+            { id: 62, name: "Linguistic Analysis", icon: "fa-language", desc: "Dilbilimsel analiz", category: "psych", free: false },
+            { id: 63, name: "Handwriting Analysis", icon: "fa-pen-fancy", desc: "El yazısı analizi", category: "psych", free: false },
+            { id: 64, name: "Microexpression Detection", icon: "fa-smile", desc: "Mikro ifade tespiti", category: "psych", free: false },
+            { id: 65, name: "Network Traffic Analysis", icon: "fa-traffic-light", desc: "Ağ trafiği analizi", category: "network", free: false },
+            { id: 66, name: "Packet Sniffer", icon: "fa-filter", desc: "Paket koklama aracı", category: "network", free: false },
+            { id: 67, name: "Firewall Bypass", icon: "fa-fire", desc: "Güvenlik duvarı atlama", category: "network", free: false },
+            { id: 68, name: "VPN Detection", icon: "fa-user-shield", desc: "VPN tespit sistemi", category: "network", free: false },
+            { id: 69, name: "Proxy Analysis", icon: "fa-exchange-alt", desc: "Proxy analiz aracı", category: "network", free: false },
+            { id: 70, name: "Tor Network Analysis", icon: "fa-onion", desc: "Tor ağı analizi", category: "darkweb", free: false },
+            { id: 71, name: "Cryptocurrency Mixer", icon: "fa-blender", desc: "Kripto para karıştırıcı", category: "crypto", free: false },
+            { id: 72, name: "Blockchain Explorer", icon: "fa-search-dollar", desc: "Blockchain keşif aracı", category: "crypto", free: false },
+            { id: 73, name: "Smart Contract Audit", icon: "fa-file-contract", desc: "Akıllı sözleşme denetimi", category: "crypto", free: false },
+            { id: 74, name: "NFT Tracker", icon: "fa-images", desc: "NFT takip sistemi", category: "crypto", free: false },
+            { id: 75, name: "DeFi Analysis", icon: "fa-chart-line", desc: "DeFi platform analizi", category: "crypto", free: false },
+            { id: 76, name: "Social Sentiment Analysis", icon: "fa-smile-beam", desc: "Sosyal medya duygu analizi", category: "social", free: false },
+            { id: 77, name: "Trend Detection", icon: "fa-chart-bar", desc: "Trend tespit sistemi", category: "social", free: false },
+            { id: 78, name: "Influence Mapping", icon: "fa-people-arrows", desc: "Etki haritalama aracı", category: "social", free: false },
+            { id: 79, name: "Bot Detection", icon: "fa-robot", desc: "Bot hesap tespiti", category: "social", free: false },
+            { id: 80, name: "Fake News Detection", icon: "fa-newspaper", desc: "Sahte haber tespiti", category: "social", free: false },
+            { id: 81, name: "Deepfake Detection", icon: "fa-theater-masks", desc: "Deepfake tespit aracı", category: "media", free: false },
+            { id: 82, name: "Image Forensics", icon: "fa-microscope", desc: "Görsel adli analiz", category: "media", free: false },
+            { id: 83, name: "Video Analysis", icon: "fa-video", desc: "Video analiz platformu", category: "media", free: false },
+            { id: 84, name: "Audio Analysis", icon: "fa-volume-up", desc: "Ses analiz aracı", category: "media", free: false },
+            { id: 85, name: "Document Analysis", icon: "fa-file-alt", desc: "Belge analiz sistemi", category: "media", free: false },
+            { id: 86, name: "Code Analysis", icon: "fa-code", desc: "Kod analiz aracı", category: "security", free: false },
+            { id: 87, name: "Malware Sandbox", icon: "fa-box", desc:Zararlı yazılım sandbox'ı", category: "security", free: false },
+            { id: 88, name: "Exploit Database", icon: "fa-database", desc: "Zafiyet veritabanı", category: "security", free: false },
+            { id: 89, name: "Penetration Testing", icon: "fa-crosshairs", desc: "Sızma testi araçları", category: "security", free: false },
+            { id: 90, name: "Digital Forensics", icon: "fa-search", desc: "Dijital adli bilişim", category: "security", free: false },
+            { id: 91, name: "Incident Response", icon: "fa-ambulance", desc: "Olay müdahale aracı", category: "security", free: false },
+            { id: 92, name: "Threat Hunting", icon: "fa-search", desc: "Tehdit avlama platformu", category: "security", free: false },
+            { id: 93, name: "Security Orchestration", icon: "fa-cogs", desc: "Güvenlik orkestrasyonu", category: "security", free: false },
+            { id: 94, name: "Compliance Checker", icon: "fa-check-double", desc: "Uyumluluk denetleyicisi", category: "business", free: false },
+            { id: 95, name: "Risk Assessment", icon: "fa-chart-pie", desc: "Risk değerlendirme aracı", category: "business", free: false },
+            { id: 96, name: "Business Continuity", icon: "fa-business-time", desc: "İş sürekliliği planlama", category: "business", free: false },
+            { id: 97, name: "Supply Chain Analysis", icon: "fa-truck-loading", desc: "Tedarik zinciri analizi", category: "business", free: false },
+            { id: 98, name: "Market Intelligence", icon: "fa-chart-line", desc: "Pazar istihbaratı", category: "business", free: false },
+            { id: 99, name: "Competitor Analysis", icon: "fa-chess", desc: "Rakip analiz aracı", category: "business", free: false },
+            { id: 100, name: "Financial Analysis", icon: "fa-money-bill-wave", desc: "Finansal analiz platformu", category: "business", free: false }
+        ];
+
+        // Login functionality
+        document.getElementById('free-login').addEventListener('click', function() {
+            const username = document.getElementById('free-username').value;
+            if (username) {
+                document.getElementById('toolsSection').style.display = 'block';
+                document.getElementById('sectionTitle').textContent = `FREE OSINT Araçları - Hoş geldin ${username}`;
+                loadTools(true);
+                addTerminalLine(`Kullanıcı ${username} free giriş yaptı. 20 araca erişim verildi.`);
+            } else {
+                alert('Lütfen kullanıcı adı girin!');
+            }
+        });
+
+        document.getElementById('premium-login').addEventListener('click', function() {
+            const username = document.getElementById('premium-username').value;
+            const password = document.getElementById('premium-password').value;
+            if (username && password) {
+                document.getElementById('toolsSection').style.display = 'block';
+                document.getElementById('sectionTitle').textContent = `PREMIUM OSINT Araçları - Hoş geldin ${username}`;
+                loadTools(false);
+                addTerminalLine(`Kullanıcı ${username} premium giriş yaptı. 100+ araca erişim verildi.`);
+            } else {
+                alert('Lütfen kullanıcı adı ve şifre girin!');
+            }
+        });
+
+        // Load tools based on user type
+        function loadTools(isFree) {
+            const toolsGrid = document.getElementById('toolsGrid');
+            toolsGrid.innerHTML = '';
+            
+            const toolsToShow = isFree ? osintTools.filter(tool => tool.free) : osintTools;
+            
+            toolsToShow.forEach(tool => {
+                const toolCard = document.createElement('div');
+                toolCard.className = `tool-card ${tool.free ? 'free' : 'premium'}`;
+                
+                toolCard.innerHTML = `
+                    <div class="tool-icon">
+                        <i class="fas ${tool.icon}"></i>
+                    </div>
+                    <h3 class="tool-title">${tool.name}</h3>
+                    <p class="tool-desc">${tool.desc}</p>
+                    <button class="tool-btn" onclick="runTool(${tool.id}, ${isFree})">Çalıştır</button>
+                `;
+                
+                toolsGrid.appendChild(toolCard);
+            });
+        }
+
+        // Run tool function
+        function runTool(toolId, isFree) {
+            const tool = osintTools.find(t => t.id === toolId);
+            
+            if (isFree && !tool.free) {
+                document.getElementById('premiumInfo').style.display = 'block';
+                addTerminalLine(`PREMIUM GEREKİYOR: ${tool.name} aracı premium üyelik gerektirir.`);
+                return;
+            }
+            
+            addTerminalLine(`Çalıştırılıyor: ${tool.name} - ${tool.desc}`);
+            
+            // Simulate tool execution
+            setTimeout(() => {
+                const results = [
+                    `Tarama tamamlandı: 5 sonuç bulundu`,
+                    `Veri analizi başarılı`,
+                    `Rapor oluşturuldu: report_${toolId}_${Date.now()}.txt`,
+                    `${tool.name} işlemi tamamlandı`
+                ];
+                
+                results.forEach((result, index) => {
+                    setTimeout(() => {
+                        addTerminalLine(result);
+                    }, index * 800);
+                });
+            }, 1500);
+        }
+
+        // Add line to terminal
+        function addTerminalLine(text) {
+            const terminalContent = document.getElementById('terminalContent');
+            const newLine = document.createElement('div');
+            newLine.className = 'terminal-line';
+            newLine.innerHTML = `<span class="prompt">root@wazer:~$</span> ${text}`;
+            terminalContent.appendChild(newLine);
+            terminalContent.scrollTop = terminalContent.scrollHeight;
+        }
+
+        // Window resize handler for matrix effect
+        window.addEventListener('resize', function() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
